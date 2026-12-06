@@ -1,0 +1,10 @@
+.git
+.gitignore
+.settings
+.classpath
+.project
+.vscode
+target
+.env
+application-local.properties
+*.log
