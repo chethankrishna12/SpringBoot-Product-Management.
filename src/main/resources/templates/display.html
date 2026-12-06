@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Product List</title>
+
+<style>
+body {
+	font-family: Arial;
+	background-color: #f4f4f4;
+}
+
+h2 {
+	text-align: center;
+}
+
+table {
+	margin: 30px auto;
+	width: 90%;
+	border-collapse: collapse;
+	background: white;
+}
+
+th, td {
+	padding: 12px;
+	text-align: center;
+	border: 1px solid #ddd;
+}
+
+th {
+	background-color: #333;
+	color: white;
+}
+
+tr:hover {
+	background-color: #eee;
+}
+</style>
+
+</head>
+
+<body>
+
+	<h2>Product List</h2>
+
+
+
+	<!-- Search by Product Name -->
+	<form th:action="@{/find}" method="get">
+
+		<input type="text" name="name" placeholder="Search product name">
+
+		<button type="submit">Search</button>
+
+	</form>
+
+	<br>
+
+	<!-- Filter by Category -->
+	<form th:action="@{/find}" method="get">
+
+		<input type="text" name="category" placeholder="Enter category">
+
+		<button type="submit">Filter</button>
+
+	</form>
+
+	<br>
+
+	<!-- Display All Products -->
+	<a th:href="@{/find}">Show All Products</a>
+
+	<table>
+
+		<tr>
+			<th>ID</th>
+			<th>Product Name</th>
+			<th>Price</th>
+			<th>Category</th>
+			<th>Quantity</th>
+			<th>Description</th>
+			<th>Edit</th>
+			<th>Delete</th>
+		</tr>
+
+		<tr th:each="product : ${prod}">
+
+			<td th:text="${product.id}"></td>
+
+			<td th:text="${product.name}"></td>
+
+			<td th:text="${product.price}"></td>
+
+			<td th:text="${product.category}"></td>
+
+			<td th:text="${product.quantity}"></td>
+
+			<td th:text="${product.description}"></td>
+
+			<td><a th:href="@{/edit/{id}(id=${product.id})}"> Edit </a></td>
+
+			<td><a th:href="@{/delete/{id}(id=${product.id})}"
+				onclick="return confirm('Are you sure?')"> Delete </a></td>
+
+		</tr>
+
+	</table>
+
+</body>
+</html>
